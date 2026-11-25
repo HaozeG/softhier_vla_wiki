@@ -11,6 +11,8 @@ superseded_by: []
 ## Summary
 Stage 1 fixed its hardware, workload and kernel set, then measured every kernel and composed a per-call time. Hardware H1: an 8 x 8 SoftHier mesh with RedMulE 32 x 32 per cluster. Workload W1: SmolVLA on the VLABench observation format (three cameras). Every operator of W1 was run on H1 as a hand-written kernel, alone, with its output checked. Summing those times gives 29.0 ms per policy call at 22.0 % MFU (estimate). The vision encoder takes half the time; the action expert runs at the lowest MFU (7.4 %). This replaces the 79.2 ms LIBERO baseline of the previous entry, which ran on a different, smaller arch and is no longer a reference.
 
+Its kernel times used the 2026-11-19 per-kernel HBM placement rule and count no layout copies between operators; the stage-1 baseline is being redeployed with upstream's HBM plan and layout ([decision](../decisions/2026-11-25-stage1-baseline-upstream-deployment-plan.md)).
+
 The note gives the diagram, then the evidence table (hardware and workload, kernels, composed result, what was removed), then open questions.
 
 ```text
