@@ -55,6 +55,6 @@ The note gives the diagram, then the evidence table (hardware and workload, kern
 - Attention is timed unmasked; the prefix and the expert need a mask.
 - Why SummaGEMM splitK fails at some tiles (F36) and FlatAttention at a row tile of 96 (F37) is not investigated.
 - The GEMM tile search is not exhaustive (about 10 settings per shape); the owner chose a cost model over wider sweeps as the next step.
-- FlatAttention in async mode with an 8 x 4 group gave wrong output in an earlier sweep; under the plan the selected async 8 x 4 runs pass the output check. Which condition differs is not investigated.
+- FlatAttention in async mode with sx = 4, sy = 8 (12x1024x1024x64, blocks 1024 x 512) gives wrong output; cause not found. Async with sx = 8, sy = 4, the setting the plan-constrained sweep selects for vision attention, passes the output check (earlier sweep and plan runs alike).
 - The composed time is a sum of standalone runs: overlap between kernels, the layout change between projections and attention, and keeping data on chip between kernels are not modelled.
 - The plan-constrained sweep keeps at most two head paddings per attention call and about six GEMM settings per run (ranked by the cost model); it is not exhaustive.
