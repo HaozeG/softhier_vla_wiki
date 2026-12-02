@@ -38,6 +38,8 @@ A compiler must choose, for every tensor, how it is laid out on the chip, for ex
 - The source says this one objective covers XLA's dimension-order assignment, partition-dimension choice in a systolic-array compiler (AWS Neuron), and the heuristics of SmartMem, NeoCPU and VTensor as restricted variants.
 - **Local choice fails** when neighbouring preferences conflict. Conv prefers NHWC and BatchNorm prefers NCHW, so per-operator choice puts a transpose after every BatchNorm. Running BatchNorm in NHWC removes them (source Fig. 2).
 
+- **Pipeline position (source §4.1):** in the compiler studied, layout selection runs first. Operator fusion, tiling, instruction scheduling and memory allocation all run after it, so costs are estimated on the pre-fusion graph.
+
 ### Absorbed or materialized conversions
 | Target                                | Can a kernel absorb a layout mismatch?                                                                                                                                       | In the objective                                   |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
@@ -57,7 +59,7 @@ A compiler must choose, for every tensor, how it is laid out on the chip, for ex
 All numbers are from the [source note](../resources/hardware/tensor-seeks-layout.md), measured in hardware cycles on one Trainium chip, inference only.
 
 ### What limits exact solving there
-- The exact solver matches or beats the rule-based pass on 8 of 12 dense transformers. It loses on ResNet-50, Language Perceiver and PaLiGemma.
+- The exact solver is within 1% of the best strategy on 8 of 12 dense transformers (source §4.3). On complex models it can lose even to simple heuristics: ResNet-50, Language Perceiver and PaLiGemma-3B are the examples the source names (vision and multimodal).
 - The source argues that the solver's losses isolate the cost model's error, since the solver minimizes the objective exactly. It locates that error in conversion costs, which miss the DMA traffic that tiling later generates.
 - The source's rule: improving the search pays only while the heuristic's optimality gap exceeds the cost-model error. Its proposed fix is calibrating the conversion and DMA terms with a small profile set.
 - **Limits the source states:** it chooses layout before fusion and tiling, its sum-of-costs objective ignores overlap of compute and data movement, and it uses one target and one compiler.

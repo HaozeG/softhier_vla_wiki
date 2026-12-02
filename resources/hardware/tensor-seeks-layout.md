@@ -26,7 +26,7 @@ The paper states tensor layout selection as an optimization problem on a dataflo
 
 ### When a conversion can be absorbed (§2.3, App. A)
 - **CPUs and GPUs:** a kernel can often absorb a layout mismatch. BLAS op(A)/op(B) transpose flags and loop interchange are the examples. In the model this is just another operator configuration, with a finite (possibly higher) operator cost and no conversion cost.
-- **Partitioned systolic arrays:** on Trainium, each of 128 SBUF partitions feeds one row of the 128×128 systolic array, so the dimension streamed into the array must lie across partitions. Changing the partition dimension moves every element to another partition, through dedicated transpose hardware or DMA. It cannot be fused into the consuming matmul. The paper says the same holds for TPUs, where tensors are blocked into fixed hardware tiles.
+- **Partitioned systolic arrays:** on Trainium, each of 128 SBUF partitions feeds one row of the 128×128 systolic array, so the dimension streamed into the array is fixed by how the tensor sits across partitions. The paper words this both ways: §2.3 says the streamed dimension "must be the one laid out across partitions", while App. A says it "must lie within partitions, not across them". Changing the partition dimension moves every element to another partition, through dedicated transpose hardware or DMA. It cannot be fused into the consuming matmul. The paper says the same holds for TPUs, where tensors are blocked into fixed hardware tiles.
 - **Trainium matmul constraint (App. A):** C = A × B needs A in [F,P] layout and B in [P,F] (P = partition axis, F = free axis), and produces C in [F,P]. SBUF is a 24 MB software-managed scratchpad per NeuronCore.
 
 ### Complexity (§3.1)
