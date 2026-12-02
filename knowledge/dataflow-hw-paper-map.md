@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [paper-map, reading-tracker, dataflow, tile-based, compiler, mapping, softhier]
-sources: [session:paper-research-dataflow, softhier-and-the-project.md, https://www.iscaconf.org/isca2025/program/, https://www.iscaconf.org/isca2026/program/, https://microarch.org/micro58/program/, https://microarch.org/micro59/program/, https://2026.hpca-conf.org/program/program-hpca-2026/, https://www.asplos-conference.org/asplos2026/program/]
+sources: [session:paper-research-dataflow, ../resources/hardware/tensor-seeks-layout.md, softhier-and-the-project.md, https://www.iscaconf.org/isca2025/program/, https://www.iscaconf.org/isca2026/program/, https://microarch.org/micro58/program/, https://microarch.org/micro59/program/, https://2026.hpca-conf.org/program/program-hpca-2026/, https://www.asplos-conference.org/asplos2026/program/]
 ---
 # Paper map: tile-based dataflow hardware, compilers and mapping
 
@@ -143,9 +143,9 @@ Each trend lists the papers it rests on, so it can be checked and revised. "Basi
 | G1  | Gap: no title in the checked programs maps a VLA model onto a tile-based dataflow chip                  | Absence across all checked programs; no T6 title names a tile-based dataflow target                                                                                                                                                                                                                                                                                                                                                                                                                        | titles |
 
 ### Reading tracker
-| Paper | Venue (verified?) | Theme | Status | Notes |
-| ----- | ----------------- | ----- | ------ | ----- |
-| -     | -                 | -     | -      | -     |
+| Paper                                                                                                                     | Venue (verified?)                                      | Theme | Status | Notes                                                                                                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ----- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tensor Seeks Layout: Formalizing Layout Selection for ML Compilers ([note](../resources/hardware/tensor-seeks-layout.md)) | arXiv 2608.21555; no venue stated; outside venue scope | B3    | read   | Layout selection as one objective; exact solver limited by cost-model error on AWS Trainium (systolic, not a tile mesh); concept note [tensor layout selection](tensor-layout-selection.md) |
 
 ## Working ideas (user-requested)
 Ideas and project links noted while reading; not source claims.
