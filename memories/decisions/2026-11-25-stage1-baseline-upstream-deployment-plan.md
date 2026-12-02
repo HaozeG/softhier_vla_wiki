@@ -69,4 +69,4 @@ This supersedes the 2026-11-19 per-kernel placement rule.
 ## Open questions
 - Whether the head-block stride (the GEMM's padded M) can match every attention's padded length without extra padding work for the expert products (M = 50 padded to 64).
 - The time cost of tile at most 64 on the reshaped products, of the q/k/v split, and of the full-size bias reads: not measured yet.
-- KV concatenation stays unmodelled; a later stage needs either a copy or an attention kernel that reads two key segments.
+- KV concatenation stays unmodelled; a later stage needs either a copy or an attention kernel that reads two key segments. Settled for stage-1 W1 by [decision 2026-12-02](2026-12-02-w1-plan-no-expert-kv-concat.md): not modelled, as upstream.
