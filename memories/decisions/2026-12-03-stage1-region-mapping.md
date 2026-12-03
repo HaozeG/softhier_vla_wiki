@@ -68,7 +68,7 @@ Terms this decision fixes (glossary [project terms](../../glossary/project-terms
 - **D8 (no unique-bytes metrics).** Unique bytes are a bound no kernel reaches, so a utilization against them has no reference value; traffic actually moved and the operator's own properties are the useful pair.
 - **D9 (region peak for compute, chip peak for HBM).** Regions of a tile-based chip are physically separate, so compute utilization belongs to the region an operator is mapped to; HBM edges are shared by all regions, so bandwidth utilization is reported against the whole chip.
 
-Builds on the [stage-1 baseline decision](2026-11-25-stage1-baseline-upstream-deployment-plan.md); kernel fixes in the [kernel patch log](../patches/softhier-kernel-repo.md).
+Results under this decision: [Stage-1 kernel mapping on a cluster region](../status/stage-1-kernel-mapping-on-a-cluster-region-smolvla.md). Builds on the [stage-1 baseline decision](2026-11-25-stage1-baseline-upstream-deployment-plan.md); kernel fixes in the [kernel patch log](../patches/softhier-kernel-repo.md).
 
 ## Open questions
 - Wave B (the other ten region shapes) is run only if wave A shows that shape matters beyond area; the owner decides.
