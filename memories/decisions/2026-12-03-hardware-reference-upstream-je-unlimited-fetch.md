@@ -26,7 +26,7 @@ A run series on the project's run server (session `fa32-upstream-paper-point`; r
 - Without 0010 our tree matches je within 0.08 % at 64 heads. 0010 explains the whole gap to je and to the paper: +30.4 % (RedMulE 32 x 16) and +48.9 % (H1, RedMulE 32 x 32) on the 4-head benchmark, 449,047 against 349,955 ns at 64 heads.
 - The paper's 82 % (Fig. 12, hd 64, S 1024) is reproduced by upstream's flow, which runs RedMulE in the "NONE" format. On the same tree in FP16 format it is 75.0 %. Why NONE is faster is JE15 to JE17 in the [soft_hier_je note](../patches/gvsoc-soft-hier-je.md).
 
-Alternatives considered: keep 0010 (finite fetch) as the reference, matching the Deeploy-calibrated figure; or wait until the real instruction fetch width of the hardware is known.
+Alternatives considered: keep 0010 (finite fetch) as the reference, since with it the whole SmolVLA chain matched the published softhier-mlir figure (F16 row); or wait until the real instruction fetch width of the hardware is known.
 
 ## Decision
 Owner decisions, 2026-12-03:
@@ -54,7 +54,7 @@ The H1 results so far, such as the [stage-1 kernel baseline on H1](../status/sta
 ## Why
 - The project's stage-1 baseline already follows upstream's method; the simulator configuration now follows upstream too, so results compare directly with je and the paper.
 - 0010 is the only patch with a timing effect on FlatAttention, so dropping it is enough to line up with je; the other twelve patches (fixes, numerics, host speed) stay.
-- Revisit when the real instruction fetch width is known, or if Deeploy and the paper are reconciled.
+- Revisit when the real instruction fetch width is known.
 
 ## Open questions
 - What instruction fetch width does the real hardware have?
