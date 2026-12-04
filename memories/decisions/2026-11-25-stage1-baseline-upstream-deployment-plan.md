@@ -11,7 +11,7 @@ Stage 1's goal (owner): deploy and profile SmolVLA on SoftHier with upstream's e
 
 The stage-1 baseline composes per-kernel times measured on the H1 arch. Each kernel preload placed its tensors by a per-kernel rule (2026-11-19: inputs west, second operands south, Spatz outputs south, RedMulE outputs west). The rule never said where a tensor lives between two operators, and the kernels disagree on layout: SummaGEMM reads and writes rows `(seq, head x d)`, FlatAttention reads Q, K, V and writes O head by head `(head, seq, d)` (`FlatAttentionUtil.h:311-314`), and Activation reads its input and gate as two contiguous arrays. A deployment under that rule would need layout copies between operators that the baseline does not count.
 
-Upstream's LLM flow (gvsoc branch `soft_hier_je`, commit 4610405, `implementation/scripts/llm/normal_llm_plan.py`) deploys a model without any copy operator (checked by reading the code, not by running it):
+Upstream's LLM flow (gvsoc branch `soft_hier_je`, commit 4610405, `implementation/scripts/llm/normal_llm_plan.py`) deploys a model without any copy operator (checked by reading the code, not by running it). How that flow profiles a model (every kernel a standalone simulation, times summed) and what the project ported from it are in [GVSoC soft_hier_je: LLM flow](../patches/gvsoc-soft-hier-je.md):
 
 | Upstream mechanism                                                                                                                                                                  | Where                                   |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
@@ -69,4 +69,4 @@ This supersedes the 2026-11-19 per-kernel placement rule.
 ## Open questions
 - Whether the head-block stride (the GEMM's padded M) can match every attention's padded length without extra padding work for the expert products (M = 50 padded to 64).
 - The time cost of tile at most 64 on the reshaped products, of the q/k/v split, and of the full-size bias reads: not measured yet.
-- KV concatenation stays unmodelled; a later stage needs either a copy or an attention kernel that reads two key segments.
+- KV concatenation stays unmodelled; a later stage needs either a copy or an attention kernel that reads two key segments. Settled for stage-1 W1 by [decision 2026-12-02](2026-12-02-w1-plan-no-expert-kv-concat.md): not modelled, as upstream.
