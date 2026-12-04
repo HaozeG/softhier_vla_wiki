@@ -1,7 +1,7 @@
 ---
 type: decision
 tags: [hardware-reference, gvsoc, softhier, instruction-fetch, patch-0010, flatattention, redmule, h1, upstream]
-sources: [session:fa32-upstream-paper-point, https://arxiv.org/abs/2604.02110, https://github.com/gvsoc/gvsoc/blob/4610405c224859442b3af5f5b16c663623641997/soft_hier/flex_cluster/cluster_unit.py, https://github.com/HaozeG/SoftHier-VLA/blob/e832bfb749c38388f9ee930e1d25c03b9917b971/infra/softhier/gvsoc-patches/0010-G3.3-gvsoc-instr_mem-width_log2-default-fetch-bandwi.patch]
+sources: [session:fa32-upstream-paper-point, https://github.com/HaozeG/SoftHier-VLA/blob/34f217882d304761700fe83ac23ce64ba0925455/LOG.md, https://arxiv.org/abs/2604.02110, https://github.com/gvsoc/gvsoc/blob/4610405c224859442b3af5f5b16c663623641997/soft_hier/flex_cluster/cluster_unit.py, https://github.com/HaozeG/SoftHier-VLA/blob/e832bfb749c38388f9ee930e1d25c03b9917b971/infra/softhier/gvsoc-patches/0010-G3.3-gvsoc-instr_mem-width_log2-default-fetch-bandwi.patch]
 defines: []
 ---
 # Hardware reference: upstream soft_hier_je and the FlatAttention paper; next variant H1b drops patch 0010
@@ -31,13 +31,14 @@ Alternatives considered: keep 0010 (finite fetch) as the reference, since with i
 ## Decision
 Owner decisions, 2026-12-03:
 
-| Item                    | Rule                                                                                                                         |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Hardware reference      | Upstream `soft_hier_je` (4610405) and the FlatAttention paper are the most relevant reference for the hardware configuration |
-| Deeploy measurements    | Reference only, not a calibration target                                                                                     |
-| Next variant (H1b)      | H1 without patch 0010: unlimited instruction fetch (`width_log2=-1`), as je                                                  |
-| Finite-fetch results    | Results with 0010 are kept as reference data, not deleted                                                                    |
-| Instruction fetch width | Still to be determined for the real hardware                                                                                 |
+| Item                    | Rule                                                                                                                                                                                                      |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hardware reference      | Upstream `soft_hier_je` (4610405) and the FlatAttention paper are the most relevant reference for the hardware configuration                                                                              |
+| Deeploy measurements    | Reference only, not a calibration target                                                                                                                                                                  |
+| Next variant (H1b)      | H1 without patch 0010: unlimited instruction fetch (`width_log2=-1`), as je                                                                                                                               |
+| H1b Spatz count         | 8 Spatz units per cluster (9 cores), set with the same owner decision and recorded in the run log; results in the [H1b status entry](../status/stage-1-kernel-mapping-on-a-cluster-region-smolvla-h1b.md) |
+| Finite-fetch results    | Results with 0010 are kept as reference data, not deleted                                                                                                                                                 |
+| Instruction fetch width | Still to be determined for the real hardware                                                                                                                                                              |
 
 ```text
  H1 (13 patches, 0010: finite fetch) --kept as reference data
