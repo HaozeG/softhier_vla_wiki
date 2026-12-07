@@ -6,7 +6,7 @@ sources: [session:paper-research-dataflow, ../resources/co-optimization/tensor-s
 # Paper map: tile-based dataflow hardware, compilers and mapping
 
 ## Summary
-A reading map and tracker for architecture-venue papers (ISCA, ASPLOS, MICRO, HPCA; window 2023 to 2026) on three topics the user set: tile-based or dataflow hardware, compilation for it, and mapping workloads onto it. The map is kept here because the project targets [SoftHier](softhier-and-the-project.md), a tile-based many-PE chip. Each topic splits into themes; each theme lists anchor papers. Theme C5 (real-time scheduling of colocated DNNs under deadlines) was added by the user when ADS-Tile was read; it has no venue-verified anchors yet. A paper's venue counts as verified only when it was seen in that conference's published program (URLs in `sources:`). Status moves from `candidate` to `read` when a `resources/` note exists for it. The "Working ideas" section is the user's request (a file to track ideas while reading) and is the only place in this note for opinion or project implications.
+A reading map and tracker for architecture-venue papers (ISCA, ASPLOS, MICRO, HPCA; window 2023 to 2026) on three topics the user set: tile-based or dataflow hardware, compilation for it, and mapping workloads onto it. The map is kept here because the project targets [SoftHier](softhier-and-the-project.md), a tile-based many-PE chip. Each topic splits into themes; each theme lists anchor papers. Theme C5 (real-time scheduling of colocated DNNs under deadlines) was added by the user when ADS-Tile was read; SCAR (MICRO 2024, multi-model scheduling) was moved into it from C3 at the user's request. A paper's venue counts as verified only when it was seen in that conference's published program (URLs in `sources:`). Status moves from `candidate` to `read` when a `resources/` note exists for it. The "Working ideas" section is the user's request (a file to track ideas while reading) and is the only place in this note for opinion or project implications.
 
 ```text
                     tile-based / dataflow AI chips
@@ -113,7 +113,7 @@ Adjacent work on SoftHier-like chips, venue not verified here: FlatAttention (ar
 | B3    | SoMA: DRAM Communication Scheduling Space for DNN Accelerators                                              | HPCA 2025  |
 | C2    | Inter-layer Scheduling Space Definition and Exploration for Tiled Accelerators                              | ISCA 2023  |
 | C2    | EDA: Energy-Efficient Inter-Layer Model Compilation for Edge DNN Inference Acceleration                     | HPCA 2025  |
-| C3    | SCAR: Scheduling Multi-Model AI Workloads on Heterogeneous Multi-Chiplet Module Accelerators                | MICRO 2024 |
+| C5    | SCAR: Scheduling Multi-Model AI Workloads on Heterogeneous Multi-Chiplet Module Accelerators                | MICRO 2024 |
 | C3    | Hardware-Assisted Virtualization of Neural Processing Units for Cloud Platforms                             | MICRO 2024 |
 | C4    | Tartan: Microarchitecting a Robotic Processor                                                               | ISCA 2024  |
 | C4    | RoboShape: Using Topology Patterns to Scalably and Flexibly Deploy Accelerators Across Robots               | ISCA 2023  |
