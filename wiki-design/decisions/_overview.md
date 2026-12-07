@@ -17,3 +17,4 @@
 - [0015 ingest modes](0015-ingest-modes-brainstorm-or-in-depth.md) — every ingest first asks: brainstorming (automatic) or in-depth (lead the maintainer through the source section by section while they read it).
 - [Trim workflow overhead](2026-11-05-trim-workflow-overhead.md) — no `covers` hash or `stamp`; summaries describe scope, not contents; worktrees share the venv; branch commits need no request; lighter mnemon use; new decisions named by date and slug.
 - [Status and patch logs](2026-11-12-status-and-patch-logs.md) — revises 0013: labelled derived content (measured, estimate, inference) allowed in `memories/status/` and `memories/patches/` only, sourced, superseded not deleted.
+- [One commit for a multi-step task](2026-12-07-one-commit-per-multi-step-task.md) — amends the branch-commit rule: a task known to have many steps (such as an in-depth ingest) is committed once, when finished; single operations unchanged.

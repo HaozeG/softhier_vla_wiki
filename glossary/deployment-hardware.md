@@ -1,7 +1,7 @@
 ---
 type: glossary
 tags: [glossary, devices, softhier, performance]
-sources: [session:parent-readme, https://github.com/gvsoc/gvsoc/tree/soft_hier_release, resources/models/rt-2.md, resources/serving/vla-workload-characterization-kaist.md, resources/serving/vla-hwbench-edge-latency.md, https://github.com/runwangdl/softhier-mlir, https://github.com/gvsoc/gvsoc/tree/soft_hier_release, https://github.com/HaozeG/SoftHier-VLA/blob/e832bfb749c38388f9ee930e1d25c03b9917b971/docs/designs/smolvla-softhier-baseline.md, memories/patches/gvsoc-soft-hier-release.md, resources/hardware/tensor-seeks-layout.md]
+sources: [session:parent-readme, https://github.com/gvsoc/gvsoc/tree/soft_hier_release, resources/models/rt-2.md, resources/serving/vla-workload-characterization-kaist.md, resources/serving/vla-hwbench-edge-latency.md, https://github.com/runwangdl/softhier-mlir, https://github.com/gvsoc/gvsoc/tree/soft_hier_release, https://github.com/HaozeG/SoftHier-VLA/blob/e832bfb749c38388f9ee930e1d25c03b9917b971/docs/designs/smolvla-softhier-baseline.md, memories/patches/gvsoc-soft-hier-release.md, resources/co-optimization/tensor-seeks-layout.md]
 ---
 # Deployment hardware
 

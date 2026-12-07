@@ -899,7 +899,7 @@ def session_context(project: Path) -> str:
         lines.append("  Terms defined locally: " + "; ".join(names) + ".")
     lines += [f"- Design documents: project decisions in `{wiki}/memories/decisions/`, project status and upstream patch logs in `{wiki}/memories/status/` and `{wiki}/memories/patches/`, topic notes in `{wiki}/knowledge/`, sources in `{wiki}/resources/<topic>/`. "
               f"Browse with `{tool} ls <dir>` (one-line summaries), search with `{tool} find \"<question>\"`; cite `wiki://` URIs.",
-              f"- Filing back (decisions, new terms, notes on what sources say): the workflow in `{wiki}/CLAUDE.md` or the `softhier-wiki:wiki` skill; commit only inside the submodule: on `main` only when asked, on another branch each finished operation; merging and pushing wait for the user."]
+              f"- Filing back (decisions, new terms, notes on what sources say): the workflow in `{wiki}/CLAUDE.md` or the `softhier-wiki:wiki` skill; commit only inside the submodule: on `main` only when asked, on another branch each finished operation, or once at the end of a multi-step task such as an in-depth ingest; merging and pushing wait for the user."]
     if not venv_dir().exists():
         lines.append(f"Not set up on this machine yet: run `{tool} setup` once before using it.")
     elif not INDEX.exists():

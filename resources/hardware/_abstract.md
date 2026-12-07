@@ -1,1 +1,1 @@
-Sources on tile-based and dataflow AI chips: architectures, compilers for them, and how workloads are mapped onto them.
+Sources on tile-based, inter-core connected and dataflow AI chips as hardware: tiles, on-chip network, memory and chiplet or wafer organisation.

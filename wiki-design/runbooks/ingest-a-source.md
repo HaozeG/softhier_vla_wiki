@@ -23,7 +23,7 @@ Use when adding a paper, doc, repo, or experiment result to the wiki. One source
 8. **Catalog:** add `- [Title](file.md) — one-line summary` per new note to its directory's `_overview.md`; revise `_abstract.md` if the directory's summary changed; a parent folder's summary changes only if its scope did.
 9. **Decisions:** if the source changed a choice, write `new decision memories/decisions/YYYY-MM-DD-<slug>.md "<Title>"` (project decisions; wiki-design decisions go in `wiki-design/decisions/`).
 10. **Verify:** `tools/wiki.py index` → `health` (no errors; review every warning).
-11. **Log:** when asked to commit: `tools/wiki.py commit ingest "<subject>" --source <url>`.
+11. **Log:** commit once, when the whole ingest (including side tasks raised during it) is finished; on `main` only when asked ([one commit for a multi-step task](../decisions/2026-12-07-one-commit-per-multi-step-task.md)): `tools/wiki.py commit ingest "<subject>" --source <url>`.
 
 ## In-depth mode: reading the source together
 1. **Read it all first, yourself.** Then give a reading map: the sections in reading order, one line each on what the section contributes, and which parts to skim (related work, appendices, references).

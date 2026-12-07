@@ -1,0 +1,7 @@
+# resources/co-optimization/
+
+Sources on software-hardware co-optimization: methods that fit DNN workloads to a given AI chip, or that design workload and chip together. This covers compilers, tensor layout and operator mapping, scheduling of one or many models across cores, and the cost models and simulators these methods rely on. The chips themselves (tiles, NoC, memory organisation) are in `hardware/`; the models are in `models/`; measurements of VLA models on existing hardware are in `serving/`.
+
+- [Elk (Liu et al., UIUC and MSR)](elk-icca-compiler.md) — compiler for inter-core connected AI chips with HBM: trades per-core compute, inter-core traffic and off-chip loading; 94.84% of an ideal roofline on an IPU-POD4 emulator; MICRO 2025
+- [Tensor Seeks Layout (Eisenhofer et al., TU Wien and Amazon)](tensor-seeks-layout.md) — layout selection as one objective (operator cost plus per-tensor conversions): NP-hard, exact treewidth DP and MaxSAT; on AWS Trainium the exact solver wins on dense transformers but loses where the cost model misses post-tiling DMA; arXiv 2608.21555
+- [ADS-Tile (Zhang et al., PKU and SJTU)](ads-tile-scheduling.md) — runtime scheduler for many colocated DNNs with shared end-to-end deadlines on a tile-based chip: partitions bound where tile reallocation spreads, reservations bound when; up to 32% fewer tiles and reallocation waste below 1.2% against a Planaria-like baseline in simulation of a Simba-like chip; arXiv 2606.10303

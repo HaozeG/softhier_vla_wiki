@@ -1,0 +1,1 @@
+Sources on fitting workloads to AI chips or designing both together: compilers, layout and mapping, scheduling, and the cost models these use, as opposed to the chips themselves (hardware) or the models (models).

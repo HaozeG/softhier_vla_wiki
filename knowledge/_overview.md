@@ -23,3 +23,6 @@ Synthesis of what the sources say about physical AI; VLA models are the first co
 - [MFU from measurements](mfu-from-measurements.md) — `inference`, on request: a running table of MFU and bandwidth utilization per stage, computed from sources that report FLOPs, time and peak (first rows: VLA-HWBench, Jetson Thor and AMD); which sources cannot yet feed it
 - [Low-level policy loop](low-level-policy-loop.md) — a 50 Hz one-action-per-call joint policy (microduck): inputs, tick, CPU vs NPU, camera placement
 - [Tensor layout selection in ML compilers](tensor-layout-selection.md) — choosing each tensor's layout against conversion costs: the objective, why conversions are absorbable on CPU/GPU but not on partitioned systolic arrays, strategies compared on Trainium, and the cost-model limit (one source)
+- [Real-time scheduling basics](real-time-scheduling-basics.md) — task model, hard/firm/soft, cyclic executive, RM, EDF, CBS/GRUB, partitioned vs global scheduling
+- [Distributed system design](distributed-systems-design.md) — stub, no content yet: distributed-system design, opened for its likeness to SoftHier
+- [Scheduling colocated DNNs on a tile-based chip](multi-dnn-scheduling-on-tile-chips.md) — offline compiler and per-partition runtime drawn stage by stage (one source, ADS-Tile)

@@ -1,12 +1,12 @@
 ---
 type: concept
 tags: [compiler, layout, cost-model, systolic-array, hardware]
-sources: [../resources/hardware/tensor-seeks-layout.md]
+sources: [../resources/co-optimization/tensor-seeks-layout.md]
 ---
 # Tensor layout selection in ML compilers
 
 ## Summary
-A compiler must choose, for every tensor, how it is laid out on the chip, for example its dimension order or which dimension is spread across the parallel memory partitions. Operators run at different speeds under different layouts. Where a producer and a consumer disagree, the compiler inserts a layout conversion. One source, [Eisenhofer et al.](../resources/hardware/tensor-seeks-layout.md), states this as one objective: operator costs plus one conversion per distinct consumer layout. It proves the problem NP-hard and solves it exactly, using a dynamic program on low-treewidth graphs or MaxSAT. On its target (AWS Trainium), better search stops helping once the remaining error comes from the cost model, not from the search. This note covers:
+A compiler must choose, for every tensor, how it is laid out on the chip, for example its dimension order or which dimension is spread across the parallel memory partitions. Operators run at different speeds under different layouts. Where a producer and a consumer disagree, the compiler inserts a layout conversion. One source, [Eisenhofer et al.](../resources/co-optimization/tensor-seeks-layout.md), states this as one objective: operator costs plus one conversion per distinct consumer layout. It proves the problem NP-hard and solves it exactly, using a dynamic program on low-treewidth graphs or MaxSAT. On its target (AWS Trainium), better search stops helping once the remaining error comes from the cost model, not from the search. This note covers:
 1. the objective;
 2. why conversions are cheap on CPUs and GPUs but not on partitioned systolic arrays;
 3. the strategies compared;
@@ -34,7 +34,7 @@ A compiler must choose, for every tensor, how it is laid out on the chip, for ex
 
 ### The objective
 - Each tensor has a small set of admissible layouts. Each operator picks one configuration of input and output layouts, with a cost; unsupported combinations cost ∞.
-- A tensor produced in one layout and read in others pays one conversion per distinct other layout. Consumers that share a layout share the conversion ([source §2](../resources/hardware/tensor-seeks-layout.md)).
+- A tensor produced in one layout and read in others pays one conversion per distinct other layout. Consumers that share a layout share the conversion ([source §2](../resources/co-optimization/tensor-seeks-layout.md)).
 - The source says this one objective covers XLA's dimension-order assignment, partition-dimension choice in a systolic-array compiler (AWS Neuron), and the heuristics of SmartMem, NeoCPU and VTensor as restricted variants.
 - **Local choice fails** when neighbouring preferences conflict. Conv prefers NHWC and BatchNorm prefers NCHW, so per-operator choice puts a transpose after every BatchNorm. Running BatchNorm in NHWC removes them (source Fig. 2).
 
@@ -56,7 +56,7 @@ A compiler must choose, for every tensor, how it is laid out on the chip, for ex
 | Treewidth DP      | Full objective, exact                 | Optimal under the model | Memory: over 10 GB at treewidth 5; 92% of graphs have treewidth ≤ 4       |
 | MaxSAT (Z3)       | Full objective, exact                 | Optimal under the model | Seconds on most transformers; times out on a few large models             |
 
-All numbers are from the [source note](../resources/hardware/tensor-seeks-layout.md), measured in hardware cycles on one Trainium chip, inference only.
+All numbers are from the [source note](../resources/co-optimization/tensor-seeks-layout.md), measured in hardware cycles on one Trainium chip, inference only.
 
 ### What limits exact solving there
 - The exact solver is within 1% of the best strategy on 8 of 12 dense transformers (source §4.3). On complex models it can lose even to simple heuristics: ResNet-50, Language Perceiver and PaLiGemma-3B are the examples the source names (vision and multimodal).
