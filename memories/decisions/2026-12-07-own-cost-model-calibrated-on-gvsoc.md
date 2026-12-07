@@ -1,13 +1,13 @@
 ---
 type: decision
 tags: [cost-model, mapping, gvsoc, softhier, timeloop, cosa, calibration, stage-1]
-sources: [https://github.com/HaozeG/SoftHier-VLA/blob/a309805d017037f49aef69b6b86d85e8d2c1dcdf/docs/designs/stage1-submesh-mapping.md, ../../resources/co-optimization/ads-tile-scheduling.md, ../../knowledge/tensor-layout-selection.md, ../../knowledge/multi-dnn-scheduling-on-tile-chips.md, session:ingest-ads-tile]
+sources: [2026-12-03-stage1-region-mapping.md, https://github.com/HaozeG/SoftHier-VLA/blob/a309805d017037f49aef69b6b86d85e8d2c1dcdf/docs/designs/stage1-submesh-mapping.md, ../../resources/co-optimization/ads-tile-scheduling.md, ../../knowledge/tensor-layout-selection.md, ../../knowledge/multi-dnn-scheduling-on-tile-chips.md, session:ingest-ads-tile]
 defines: []
 ---
 # Cost model: keep our own analytical model, calibrated on GVSoC; external modelling frameworks are references, not the cost model
 
 ## Context
-The stage-1 mapping design already chose an analytical model as the cost model: it ranks candidate settings, GVSoC runs the top N and the output check decides (owner decision D4, 2026-12-02), and the model's measurable terms come from traces of the target arch while least squares sets only overhead constants, with a regression check on every arch or model change (owner decision D10, 2026-12-03). Both are recorded in the [stage-1 sub-region mapping design §5-§6](https://github.com/HaozeG/SoftHier-VLA/blob/a309805d017037f49aef69b6b86d85e8d2c1dcdf/docs/designs/stage1-submesh-mapping.md), whose §5.2 lists Timeloop's mapper and CoSA among the alternative methods.
+The stage-1 mapping design already chose an analytical model as the cost model: it ranks candidate settings, GVSoC runs the top N and the output check decides (owner decision D4, recorded in the [stage-1 region mapping decision](2026-12-03-stage1-region-mapping.md)), and the model's measurable terms come from traces of the target arch while least squares sets only overhead constants, with a regression check on every arch or model change (owner decision D10, 2026-12-03). D10 is recorded in the [stage-1 sub-region mapping design §5-§6](https://github.com/HaozeG/SoftHier-VLA/blob/a309805d017037f49aef69b6b86d85e8d2c1dcdf/docs/designs/stage1-submesh-mapping.md), whose §5.2 lists Timeloop's mapper and CoSA among the alternative methods.
 
 Reading [ADS-Tile](../../resources/co-optimization/ads-tile-scheduling.md) raised the question again: that paper takes its operator latencies from CoSA mappings evaluated on Timeloop and its NoC interference from BookSim, because it targets a chip that has no simulator of its own ([how the evaluation stands in for each stage](../../knowledge/multi-dnn-scheduling-on-tile-chips.md)). The owner asked whether this project's cost-function design should likewise use such frameworks directly.
 
