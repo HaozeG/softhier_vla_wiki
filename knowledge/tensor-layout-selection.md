@@ -1,13 +1,13 @@
 ---
 type: concept
 tags: [compiler, layout, cost-model, systolic-array, hardware]
-sources: [../resources/co-optimization/tensor-seeks-layout.md]
+sources: [../resources/co-optimization/tensor-seeks-layout.md, ../resources/co-optimization/alpa-auto-parallelism.md]
 ---
 # Tensor layout selection in ML compilers
 
 ## Summary
-A compiler must choose, for every tensor, how it is laid out on the chip, for example its dimension order or which dimension is spread across the parallel memory partitions. Operators run at different speeds under different layouts. Where a producer and a consumer disagree, the compiler inserts a layout conversion. One source, [Eisenhofer et al.](../resources/co-optimization/tensor-seeks-layout.md), states this as one objective: operator costs plus one conversion per distinct consumer layout. It proves the problem NP-hard and solves it exactly, using a dynamic program on low-treewidth graphs or MaxSAT. On its target (AWS Trainium), better search stops helping once the remaining error comes from the cost model, not from the search. This note covers:
-1. the objective;
+A compiler must choose, for every tensor, how it is laid out on the chip, for example its dimension order or which dimension is spread across the parallel memory partitions. Operators run at different speeds under different layouts. Where a producer and a consumer disagree, the compiler inserts a layout conversion. One source, [Eisenhofer et al.](../resources/co-optimization/tensor-seeks-layout.md), states this as one objective: operator costs plus one conversion per distinct consumer layout. It proves the problem NP-hard and solves it exactly, using a dynamic program on low-treewidth graphs or MaxSAT. On its target (AWS Trainium), better search stops helping once the remaining error comes from the cost model, not from the search. A second source, [Alpa](../resources/co-optimization/alpa-auto-parallelism.md), solves an objective of the same shape one level up, where the "layout" is how a tensor is split across devices. This note covers:
+1. the objective, and its form across devices;
 2. why conversions are cheap on CPUs and GPUs but not on partitioned systolic arrays;
 3. the strategies compared;
 4. the cost-model finding.
@@ -40,6 +40,20 @@ A compiler must choose, for every tensor, how it is laid out on the chip, for ex
 
 - **Pipeline position (source §4.1):** in the compiler studied, layout selection runs first. Operator fusion, tiling, instruction scheduling and memory allocation all run after it, so costs are estimated on the pre-fusion graph.
 
+### Across devices: sharding specs
+[Alpa](../resources/co-optimization/alpa-auto-parallelism.md) (§4) chooses, for each operator, one parallel algorithm on a mesh of GPUs; each algorithm fixes the **sharding spec** (which tensor axes are split over which mesh axes) of its inputs and output. A producer-consumer mismatch costs a resharding (all-gather, all-to-all, or free local slicing). The comparison below is read off the two source notes:
+
+| Aspect          | Layout selection (Tensor Seeks Layout)            | Intra-op sharding (Alpa)                                        |
+| --------------- | ------------------------------------------------- | --------------------------------------------------------------- |
+| Choice per node | Input and output layouts of an operator           | Parallel algorithm, fixing input and output sharding specs      |
+| Edge cost       | One conversion per distinct consumer layout       | Resharding cost per edge                                        |
+| Node cost       | Operator cost under the layout, from a cost model | Communication cost; compute cost set to zero                    |
+| Cost source     | Calibrated cost model; DMA after tiling missed    | Bytes divided by mesh-axis bandwidth; stage cost later profiled |
+| Solver          | Treewidth DP or MaxSAT, exact                     | ILP, exact, after merging trivial operators into their operands |
+| Target          | One Trainium chip, inference                      | GPU clusters, training                                          |
+
+Neither objective models overlap of compute and data movement (each source states this limit; Alpa §7).
+
 ### Absorbed or materialized conversions
 | Target                                | Can a kernel absorb a layout mismatch?                                                                                                                                       | In the objective                                   |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
@@ -65,5 +79,5 @@ All numbers are from the [source note](../resources/co-optimization/tensor-seeks
 - **Limits the source states:** it chooses layout before fusion and tiling, its sum-of-costs objective ignores overlap of compute and data movement, and it uses one target and one compiler.
 
 ## Open questions
-- No source here yet measures layout selection on a tile-based or mesh-connected chip. The Trainium findings come from a single partitioned-scratchpad systolic target.
+- No source here yet measures layout selection on a tile-based or mesh-connected chip; Alpa's device mesh is a group of GPUs, not an on-chip mesh. The Trainium findings come from a single partitioned-scratchpad systolic target.
 - The source does not test choosing layout jointly with fusion and tiling; it lists this as future work.
