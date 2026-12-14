@@ -52,6 +52,8 @@ Owner decisions, 2026-12-03:
 
 The H1 results so far, such as the [stage-1 kernel baseline on H1](../status/stage-1-kernel-baseline-on-h1-smolvla.md) and the [region mapping](2026-12-03-stage1-region-mapping.md) runs, ran on the patched tree with 0010 (finite fetch). The stage-1 deployment method and kernel selection are unchanged ([stage-1 baseline decision](2026-11-25-stage1-baseline-upstream-deployment-plan.md)); this decision changes the simulator variant the results run on.
 
+Follow-up: on 2026-12-07 the owner made H1b the primary hardware configuration ([primary-hardware decision](2026-12-07-h1b-primary-hardware.md)).
+
 ## Why
 - The project's stage-1 baseline already follows upstream's method; the simulator configuration now follows upstream too, so results compare directly with je and the paper.
 - 0010 is the only patch with a timing effect on FlatAttention, so dropping it is enough to line up with je; the other twelve patches (fixes, numerics, host speed) stay.
